@@ -18,4 +18,17 @@
 
 조작법 바인딩은 실행했을 때 나타나는 메뉴에서 확인할 수 있다.
 
-_TODO: 패스스루 시뮬레이션 하는 방법이 있으면 추가하기_
+## 패스스루 시뮬레이션
+참고: [Meta XR Simulator Passthrough Scenes](https://developer.oculus.com/documentation/unity/xrsim-heroscenes)
+
+<img src="https://github.com/2024-Adoor/practice/assets/127279030/03f7bda3-70d2-4f81-9b84-786e91e48981" width="800">
+
+여기서 이미 존재하는 세 개 중 하나를 시뮬레이션 할 수 있다.
+
+## 기타
+- [Use Scene Recorder in Meta XR Simulator](https://developer.oculus.com/documentation/unity/xrsim-scene-recorder)
+<br>퀘스트에서 직접 방을 기록한 데이터를 통해 시뮬레이터에서 배경으로 활용할수 있다는것 같습니다.
+- [XRSim Recorder JSON Format](https://developer.oculus.com/documentation/unity/xrsim-recorder-json)
+<br>직접 JSON으로 공간 데이터를 건들 수 있다고도 합니다.
+
+
