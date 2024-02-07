@@ -2,7 +2,14 @@
 
 참고: [Meta XR Simulator Introduction](https://developer.oculus.com/documentation/unity/xrsim-intro/)
 
+## 설치
+### 유니티 에셋 스토어에서 설치(권장)
+1. [Meta XR Simulator on Unity Asset Store](https://assetstore.unity.com/packages/tools/integration/meta-xr-simulator-266732)에서 내 에셋에 추가하기
+2. 유니티 패키지 관리자에서 내 에셋으로 필터링하고 Meta XR Simulator를 찾아 설치
+<img src="https://github.com/2024-Adoor/practice/assets/127279030/6a80a9c7-55de-45b3-83a4-5fa00fcab174" width="800">
 
+
+### 수동 설치
 1. 패키지 다운로드: [여기](https://npm.developer.oculus.com/-/web/detail/com.meta.xr.simulator)에서 오른쪽 구름 버튼을 눌러 다운로드
 
 
