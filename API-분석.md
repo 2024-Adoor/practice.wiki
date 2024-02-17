@@ -17,4 +17,4 @@
    가상 콘텐츠 위에 패스스루를 그리려면 Placement를 `Overlay`로, 아래에 그리려면 `Underlay`로 설정. 여러 레이어가 있는 경우 Composition Depth 설정을 사용하여 레이어 간의 순서를 정의한다. Composition Depth가 작은 레이어는 우선 순위가 더 높으며 값이 더 큰 레이어보다 앞에 나타난다. 
    <br> <img src="https://github.com/2024-Adoor/practice/assets/127279030/1823c812-e4ff-4afc-aa42-4af722183ecc" width="400">
 
-
+> 패스스루를 더 많이 실험하려면 먼저 기본적인 [Basic Passthrough Tutorial](https://developer.oculus.com/documentation/unity/unity-passthrough-tutorial/) 또는 [Basic Passthrough Tutorial with Building Blocks](https://developer.oculus.com/documentation/unity/unity-passthrough-tutorial-with-blocks/)를 수행하세요. 그런 다음 이 문서 내의 패스스루 샘플을 확인할 수 있습니다. 고급 쇼케이스 프로젝트를 보려면 GitHub 리포지토리를 참조하세요. Unity-Discover 및 Unity-TheWorldBeyord 프로젝트는 모두 Passthrough를 사용합니다.
