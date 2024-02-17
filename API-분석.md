@@ -18,3 +18,36 @@
    <br> <img src="https://github.com/2024-Adoor/practice/assets/127279030/1823c812-e4ff-4afc-aa42-4af722183ecc" width="400">
 
 > 패스스루를 더 많이 실험하려면 먼저 기본적인 [Basic Passthrough Tutorial](https://developer.oculus.com/documentation/unity/unity-passthrough-tutorial/) 또는 [Basic Passthrough Tutorial with Building Blocks](https://developer.oculus.com/documentation/unity/unity-passthrough-tutorial-with-blocks/)를 수행하세요. 그런 다음 이 문서 내의 패스스루 샘플을 확인할 수 있습니다. 고급 쇼케이스 프로젝트를 보려면 GitHub 리포지토리를 참조하세요. Unity-Discover 및 Unity-TheWorldBeyord 프로젝트는 모두 Passthrough를 사용합니다.
+
+### 선택적으로 패스스루 사용하기
+> 당신은 사용자의 선택에 따라 VR 또는 패스스루 배경을 표시하도록 하고 싶을 수 있습니다. 우리 시스템은 이미 집 환경에서 사용자에게 이러한 선택권을 제공하고 있으며, 귀하의 앱은 사용자의 집 환경 선호 설정을 활용할 수 있습니다. 보다 일반적으로 말하자면, 우리 시스템은 사용자 선호도에 따라 앱이 기본적으로 MR 또는 VR을 사용하도록 권장합니다. 이 권장 사항은 `OVRManager.IsPassthroughRecommended()`를 사용하여 사용할 수 있습니다. 사용 예: 
+> ```csharp
+> // 아무 MonoBehavior에 이 코드를 추가하세요.
+> void Start()
+> {
+>   if (OVRManager.IsPassthroughRecommended())
+>   {
+>      passthroughLayer.enabled = true;
+>
+>      // 카메라의 배경을 투명하게 합니다
+>      OVRCameraRig ovrCameraRig = GameObject.Find("OVRCameraRig").GetComponent<OVRCameraRig>();
+>      var centerCamera = ovrCameraRig.centerEyeAnchor.GetComponent<Camera>();
+>      centerCamera.clearFlags = CameraClearFlags.SolidColor;
+>      centerCamera.backgroundColor = Color.clear;
+>
+>      // VR 배경 요소가 비활성화되어 있는지 확인하세요
+>   }
+>   else
+>   {
+>      passthroughLayer.enabled = false;
+>
+>      // VR 배경 요소가 활성화되어 있는지 확인하세요
+>   }
+>}
+>```
+
+__이해__
+- `OVRManager.IsPassthroughRecommended()` - 사용자가 패스스루를 선호하는지 확인하는 함수로 보인다.
+- `passthroughLayer.enabled` - 패스스루를 (비/)활성화 하는 것 같은데 아직 자세힌 모르겠음.
+- 유니티 카메라의 backgroundcolor를 clear로 하면 뒤에 패스스루가 나타나는 것 같다.
+- VR 배경 요소란 무엇을 의미하는가? ...centerCamera.backgroundColor에 다른 게임처럼 뭐라도 설정되어 있으면 그만인 건가?
