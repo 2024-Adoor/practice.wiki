@@ -48,6 +48,7 @@
 
 __이해__
 - `OVRManager.IsPassthroughRecommended()` - 사용자가 패스스루를 선호하는지 확인하는 함수로 보인다.
+   - 개발 환경에서는 항상 false를 반환하는 것 같다.
 - `passthroughLayer.enabled` - 패스스루를 (비/)활성화 하는 것 같은데 아직 자세힌 모르겠음.
    - 생각해보니 `passthroughLayer` 는 그냥 컴포넌트 OVRPassthroughLayer의 인스턴스 변수명이고 `enabled`는 유니티엔진 오브젝트에서 상속된걸 테니 뭔가 특별한 기능은 아님. OVRPassthroughLayer 컴포넌트를 비활성화한다 = 패스스루를 끈다?
 - 유니티 카메라의 backgroundcolor를 clear로 하면 뒤에 패스스루가 나타나는 것 같다.
