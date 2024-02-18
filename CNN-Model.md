@@ -1,1 +1,1 @@
-### 이미지 파일을 input으로 하여 circle, rectangle, triangle 세 클래스로 예측해주는 CNN Model ###
+# 이미지 파일을 input으로 하여 circle, rectangle, triangle 세 클래스로 예측해주는 CNN Model #
