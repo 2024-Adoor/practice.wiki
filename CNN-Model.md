@@ -1,1 +1,0 @@
-### 이미지 파일을 circle, rectangle, triangle 세 클래스로 예측해주는 CNN Model ###
