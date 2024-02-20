@@ -1,4 +1,33 @@
 # Scene
+### 주요 개념<br>
+**Scene Model** - 사용자의 공간 모델 <br>
+**Scene Anchors** - 공간에 있는 물체(벽, 천장, 가구 등)의 정보를 보유함, Space Setup에 의해 생성됨, 시스템이 관리 <br>
+**Spatial Anchors** - 우리 프로그램에 의해 생성된 정보 <br>
+**Space Setup** - Scene Model을 캡처하는 프로세스, 퀘스트에서 플레이 공간 인식하는거
+
+애플리케이션은 Spatial Anchors만 만들수 있지만 Scene Anchor도 쿼리할 수는 있다.
+
+### Scene Anchors가 가질 수 있는 컴포넌트
+🔗 _이 부분은 [What components can Scene Anchors have?](https://developer.oculus.com/documentation/unity/unity-scene-build-mixed-reality/#what-components-can-scene-anchors-have)을 바탕으로 합니다._
+- **Locatable** 
+  > 이 앵커를 추적할 수 있음을 시스템에 알려줍니다. 활성화되면 앱은 앵커의 포즈 정보를 지속적으로 조회할 수 있습니다. 앵커의 수명에 따른 추적 정확도 차이로 인해 이는 달라질 수 있습니다.
+- **RoomLayout**
+  >  벽, 천장 및 바닥을 구성하는 앵커에 대한 참조가 포함되어 있습니다.
+- **AnchorContainer**
+  > 자식 앵커 리스트에 대한 참조가 포함되어 있습니다.
+- **Bounded2D** 및 **Bounded3D**
+  > 앵커의 치수에 대한 정보를 제공합니다. dimension을 캡처하는 `size` 프로퍼티와, Locatable 컴포넌트에 의해 정의된 앵커의 원점과  2D/3D 바운딩 박스의 원점간의 차이를 나타내는 `offset` 프로퍼티가 있습니다.
+- **TriangleMesh**
+  > 앵커를 위해 색인화된 삼각형 메시를 제공합니다.
+- **SemanticClassification**
+  > 앵커를 여러 가지 분류로 분류합니다.
+
+> Storable 컴포넌트와 Sharable 컴포넌트는 모두 Spatial Anchors에만 적용됩니다.
+
+
+
+# Depth
+
 # Passthrough
 
 관련 공식 문서 링크:
