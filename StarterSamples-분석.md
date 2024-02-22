@@ -8,8 +8,32 @@
 📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\AugmentedObject.unity`
 ## Lighting Scene
 📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\Lighting.unity`
+
 ## Overlay Passthrough Scene
-📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\OverlayPassthrough.unity`
+
+📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\OverlayPassthrough.unity` <br>
+🔗 [Passthrough Overlay Sample](https://developer.oculus.com/documentation/unity/unity-sf-passthrough-overlay-passthrough/)
+
+오른쪽 조이스틱으로 패스스루의 투명도를 조절하는 샘플
+
+문서의 Details에서는 이 샘플은 단순히 OVRPassthroughLayer를 Overlay로 설정했다고 하며 대안으로는 Edge Rendering을 켤 수 있다고 하는데(Unity 위에 렌더링 된다고 함), 무슨 의미가 있는지 잘 모르겠다.
+
+__주요 코드__ 
+```csharp
+// OverlayPassthrough.cs
+void Update()
+    {
+        if (OVRInput.GetDown(OVRInput.Button.One, OVRInput.Controller.RTouch))
+        {
+            passthroughLayer.hidden = !passthroughLayer.hidden;
+        }
+
+        float thumbstickX = OVRInput.Get(OVRInput.Axis2D.PrimaryThumbstick, OVRInput.Controller.RTouch).x;
+        passthroughLayer.textureOpacity = thumbstickX * 0.5f + 0.5f;
+    }
+```
+
+
 ## Passthrough Hands Scene
 📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\PassthroughHands.unity`
 ## Passthrough Style Scene
