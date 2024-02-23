@@ -44,6 +44,26 @@ void Update()
 📂`.\Assets\StarterSamples\Usage\Passthrough\Scenes\SurfaceProjectedPassthrough.unity`
 
 
+# Scene 
+
+🔗 [Unity Scene Samples Overview](https://developer.oculus.com/documentation/unity/unity-scene-samples-overview/)
+
+## Scene Manager Scene
+
+📂`.\Assets\StarterSamples\Usage\SceneManager.unity`
+
+## Bouncing Ball Scene
+
+📂`.\Assets\StarterSamples\Usage\SceneManager\Scenes\BouncingBall.unity`
+
+## Virtual Furniture Scene
+
+📂`.\Assets\StarterSamples\Usage\SceneManager\Scenes\VirtualFurniture.unity`
+
+## Custom Scene Manager Scene
+
+📂`.\Assets\StarterSamples\Usage\SceneManager\Scenes\CustomSceneManager.unity`
+
 # _문제가 있는 샘플_
 
 샘플을 실행하면 이상한 로딩 모래시계가 뜨거나 화면이 깨진다. 확인해 보니 ArrayIndexOutOfRange 예외가 발생 중, 안에서 어떻게 돌아가는진 모르겠지만 Bones 배열이 0개인 상황인데 []로 접근하는 경우가 있다. 그냥 예외처리만 추가해봤는데 이래도 되는진 모르겠지만 눈에 띄는 문제는 없어 보이니 임시방편으로 쓰자...
