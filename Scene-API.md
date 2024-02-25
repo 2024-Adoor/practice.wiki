@@ -23,6 +23,17 @@
 
 > Storable 컴포넌트와 Sharable 컴포넌트는 모두 Spatial Anchors에만 적용됩니다.
 
+## 보통의 Scene Anchors
+🔗 _이 부분은 [Common Scene Anchors](https://developer.oculus.com/documentation/unity/unity-scene-build-mixed-reality/#common-scene-anchors)을 바탕으로 합니다._
+
+> 방에 대한 Scene Anchors는 천장, 벽, 바닥을 참조하는 **RoomLayout** 컴포넌트,  방의 모든 Scene Anchor를 들고 있는 **AnchorContainer** 컴포넌트를 가집니다.
+
+> 2D 요소(예: 벽, 천장, 바닥, 창문, 벽면 아트)에 대한 Scene Anchor는 Scene Anchor의 위치를 가져오는 **Locatable** 컴포넌트, 라벨링을 위한 **Semantic Classification** 컴포넌트, 경계 박스 치수를 위한 **Boundary2D** 컴포넌트를 가집니다.
+
+> 3D 전용 Scene Anchor(예: 선반, 스크린, 화분 등)에는 2D Scene Anchor의 **Bounded2D**와 비슷하게 대신 **Bounded3D** 컴포넌트가 있습니다.
+
+> 어떤 Scene Anchor들은 2D인 동시에 3D(예: 테이블, 소파)인데, 여기서 3D 컴포넌트는 경계 볼륨을 나타내고 2D 컴포넌트는 관심 영역에 해당합니다. 이러한 앵커들은 2D 앵커와 유사하지만 **Bounded3D** 컴포넌트도 포함합니다.
+
 ## NOTE
 
 <img src="https://github.com/2024-Adoor/practice/assets/127279030/bcf6d81c-5560-425a-89a8-a2272b1f2a7d" width="400">
