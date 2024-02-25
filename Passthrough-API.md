@@ -84,3 +84,15 @@
 - `OVRPassthroughLayer.DisableColorMap`
 
 <img src="https://github.com/2024-Adoor/practice/assets/127279030/c687f5b9-189c-4efa-8470-6257b38db678" width="400">
+
+## NOTE
+
+- https://blog.csdn.net/qq_46044366/article/details/132430180 <br> 중국 사람이 쓴 튜토리얼인데 번역기 돌려서 이어서 보면 나름 볼만합니다.
+
+### eyeFovPremultipliedAlphaModeEnabled는 무엇인가
+[Passthrough Window Tutorial](https://developer.oculus.com/documentation/unity/unity-passthrough-tutorial-passthrough-window/#create-the-passthroughplane-script)에는 과정 중에 이게 나오고, 다른 예제에서도 Awake()에서 이걸 쓰는 게 보이지만 무슨 용도인지 모르겠다.
+
+https://blog.csdn.net/qq_46044366/article/details/132430180 이 중국 튜토리얼 글에서는 이게 선명하게 보여주는 용도라고 한다는데...
+
+**EnableUnpremultipliedAlpha.cs에 있는 주석**
+> Since the alpha values for Selective Passthrough are written to the framebuffers after the color pass, we need to ensure that the color values get multiplied by the alpha value during compositing. By default, this is not the case, as framebuffers typically contain premultiplied color values. This step is only needed when Selective Passthrough is non-binary (i.e. alpha values are neither 0 nor 1), and it doesn't work if the framebuffer contains semi-transparent pixels even without Selective Passthrough, as those will have premultiplied colors.
