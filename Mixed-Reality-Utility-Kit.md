@@ -10,7 +10,7 @@ Scene API 관련 기능을 더 편하게 쓰게 해준다는 것 같은데 아�
 
 > 엔지니어링할 때 주로 `MRUK`, `MRUKRoom`, `MRUKAnchor` 클래스를 다루게 될 것입니다. `MRUK`는 싱글톤 클래스이므로 장면에 `MRUK` 인스턴스는 하나만 있어야 합니다. 방 당 하나의 `MRUKRoom` 인스턴스가 있으며 모든 이 인스턴스들의 자식에는 `MRUKAnchor` 컴포넌트가 있습니다. 이 구조는 [OVRSceneManager](https://developer.oculus.com/documentation/unity/unity-scene-use-scene-anchors/)를 사용할 때의 `OVRSceneRoom` 및 `OVRSceneAnchor`와 유사합니다.
 
-<sub>_아래는 공식 문서에 있는 명세 번역입니다. 추가로 공식 문서에는 없는 매개변수 시그니처와 반환 타입을 작성했습니다._</sub>
+<sub>_아래는 공식 문서에 있는 명세 번역입니다._</sub>
 
 ### MRUK
 - `LoadSceneFromDevice()`: 퀘스트 디바이스에서 씬 데이터를 로드합니다.
