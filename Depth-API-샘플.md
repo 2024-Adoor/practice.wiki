@@ -4,16 +4,16 @@ https://github.com/oculus-samples/Unity-DepthAPI
 ## OcclusionToggler
 > 이 씬은 오클루전 기능의 일반적인 설정과 다양한 모드 간 전환 방법을 보여줍니다.
 
-컨트롤러의 A 버튼을 눌러 NoOcclusion, HardOcclusion, SoftOcclusion의 세 가지 모드를 전환 가능
+컨트롤러의 A 버튼을 눌러 NoOcclusion, HardOcclusion, SoftOcclusion의 세 가지 모드를 전환하는 씬
 
-하드는 계단현상이 보이는 날카로운 처리, 소프트는 더 자원을 먹지만 부드럽게 처리
+오클루전 모드: 하드는 계단현상이 보이는 날카로운 처리, 소프트는 더 자원을 먹지만 부드럽게 처리
 
+
+클래스 `Meta.XR.Depth.EnvironmentDepthOcclusionControllerz`에 
 ```csharp
 public void EnableOcclusionType(OcclusionType newOcclusionType, bool updateDepthTextureProvider = true)
-```
-클래스 `Meta.XR.Depth.EnvironmentDepthOcclusionControllerz`
-
-전역적으로 바꿔주는 함수라고 한다. 
+``` 
+전역적으로 바꿔주는 함수가 있다.
 
 ## PerObjectOcclusion
 
