@@ -86,6 +86,14 @@ _근데 이게 컴포넌트 이름인지 뭔지..._
 
 InteractorVisual이란 것이 이걸 사용해서 조절하는 것 같은데 여러개가 한번에 조절하려고 하면 안되므로 InteractorGroup이 한 번에 하나만 영향을 미치게 해준다는 듯함
 
+## Interactor Interactable Lifecycle
+🔗 _이 부분은 [Interactor Interactable Lifecycle](https://developer.oculus.com/documentation/unity/unity-isdk-interactor-interactable-lifecycle/)를 바탕으로 합니다._
 
+**[Interactor](https://developer.oculus.com/documentation/unity/unity-isdk-interactor/)와 [Interactable](https://developer.oculus.com/documentation/unity/unity-isdk-interactable/)이 가질 수 있는 [Active State](https://developer.oculus.com/documentation/unity/unity-isdk-active-state/)들**
 
-
+|  | Interactor                                          | Interactable                                          |
+|----------|-----------------------------------------------------|-------------------------------------------------------|
+| **Disabled** | Interactor가 비활성화된 상태, 호버나 선택이 일어나지 않음               | Interactable이 비활성화된 상태, 호버나 선택이 일어나지 않음               |
+| **Normal**   | 기본 상태                                               | 기본 상태                                                 |
+| **Hover**    | Interactor가 선택할 수 있는 상태 (선택적 Interactable이 있을 수 있음) | Interactable에 하나 이상의 Interactor가 호버링하고 있으나 선택되지 않은 상태 |
+| **Select**   | Interactor가 선택 중인 상태 (선택적 Interactable이 있을 수 있음)    | Interactable을 선택하는 하나 이상의 Interactor가 있는 상태           |
