@@ -4,6 +4,8 @@
 ](https://developer.oculus.com/documentation/unity/unity-passthrough-gs/)
 ## 사용하기 위해 유니티 프로젝트에서 할 일
 🔗 _이 부분은 [Configure Unity Project](https://developer.oculus.com/documentation/unity/unity-passthrough-gs/#configure-unity-project)을 바탕으로 합니다._
+> [!TIP]
+> [Building Blocks](https://github.com/2024-Adoor/practice/wiki/Building-Blocks)의 패스스루 블록을 사용하면 이 과정을 자동으로 진행해 줍니다.
 1. OVRCameraRig의 인스펙터에서...
    1. OVRManager 컴포넌트 > Quest Features > General > Passthroguh Support에서 Required 또는 Supported 선택 <br> <img src="https://github.com/2024-Adoor/practice/assets/127279030/3484b192-6bb8-46e7-913d-66c2ac1abc7f" width="400">
    2. Insight Passthrough에서 Enable Passthrough 활성화 <br> (나중에 C# 스크립트를 통해 패스스루를 initialize하려면 `OVRManager.isInsightPassthroughEnabled`를 이용 가능) <br> <img src="https://github.com/2024-Adoor/practice/assets/127279030/29ddcdf9-538e-484d-abd7-1d01f592a1ad" width="400">
@@ -48,7 +50,8 @@
    - 개발 환경에서는 항상 false를 반환하는 것 같다.
 - `passthroughLayer.enabled` - 패스스루를 (비/)활성화 하는 것 같은데 아직 자세힌 모르겠음.
    - 생각해보니 `passthroughLayer` 는 그냥 컴포넌트 OVRPassthroughLayer의 인스턴스 변수명이고 `enabled`는 유니티엔진 오브젝트에서 상속된걸 테니 뭔가 특별한 기능은 아님. OVRPassthroughLayer 컴포넌트를 비활성화한다 = 패스스루를 끈다?
-- 유니티 카메라의 backgroundcolor를 clear로 하면 뒤에 패스스루가 나타나는 것 같다.
+- ~~유니티 카메라의 backgroundcolor를 clear로 하면 뒤에 패스스루가 나타나는 것 같다.~~
+  - 어떤 영상에서는 VR 위에 Passthrough Window을 만드는데 이걸 안 하는것 같다. 생각해보니 이게 조건이면 그냥 유니티 세계를 못 보여주는거려나?
 - VR 배경 요소란 무엇을 의미하는가? ...centerCamera.backgroundColor에 다른 게임처럼 뭐라도 설정되어 있으면 그만인 건가?
 
 ## 패스스루 스타일링
@@ -84,6 +87,9 @@
 - `OVRPassthroughLayer.DisableColorMap`
 
 <img src="https://github.com/2024-Adoor/practice/assets/127279030/c687f5b9-189c-4efa-8470-6257b38db678" width="400">
+
+### 실제 연습
+https://github.com/2024-Adoor/practice/blob/7b5ecf6a2f1b0806e405158d9815f3b558a1d065/Assets/Scripts/PTTransition.cs#L43-L48
 
 ## NOTE
 
