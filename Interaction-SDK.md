@@ -97,3 +97,35 @@ InteractorVisual이란 것이 이걸 사용해서 조절하는 것 같은데 여
 | **Normal**   | 기본 상태                                               | 기본 상태                                                 |
 | **Hover**    | Interactor가 선택할 수 있는 상태 (선택적 Interactable이 있을 수 있음) | Interactable에 하나 이상의 Interactor가 호버링하고 있으나 선택되지 않은 상태 |
 | **Select**   | Interactor가 선택 중인 상태 (선택적 Interactable이 있을 수 있음)    | Interactable을 선택하는 하나 이상의 Interactor가 있는 상태           |
+
+## Interactor Groups
+🔗 _이 부분은 [InteractorGroups](https://developer.oculus.com/documentation/unity/unity-isdk-interactor-group/)를 바탕으로 합니다._
+
+### BestHoverInteractorGroup
+기본 InteractorGroup. 선택 작용이 있기 전까지, 더 높은 우선순위의 Interactor가 호버할 수 있는 상태가 되지 않는 한, 현재 호버링 중인 가장 높은 우선순위의 IInteractor를 활성 IInteractor로 유지
+
+선택 작용이 있다면, 선택하는 IInteractor는 선택이 끝날 때 까지 변경되지 않는다.
+
+`ICandidateComparer`를 IInteractor의 우선순위를 변경하는 데에 쓸 수 있다.
+
+### BestSelectInteractorGroup
+Select 상태를 기반으로 여러 IInteractor를 조정하는 데에 사용.
+
+> InteractorGroup*과 달리 선택 작용이 있을 때까지 여러 IInteractor가 Hover 상태에 있을 수 있습니다.
+선택 작용이 있다면, 선택하는 IInteractor는 선택이 끝날 때 까지 변경되지 않는다.
+
+_*(InteractorGroup 이거는 잘못 입력되었거나 앞이 짤린거 같은 데 뭐하고 다르다는 걸까요...)_
+
+### FirstHoverInteractorGroup
+가장 처음 호버링을 시작한 IInteractor만 활성 상태로 유지하여 해제될 때까지 다른 IInteractor가 Hover 상태에 들어가는 것을 방지한다.
+
+두 개의 IInteractor가 동시에 호버 시작한다면? :리스트 순서 또는 `ICandidateComparer`를 기반으로 우선순위 부여
+
+### ICandidateComparer
+기본적으로 InteractorGroups는 리스트 인덱스 순서(첫 번째 = 가장 높은 우선순위)에 따라 우선순위가 지정된다.
+
+ICandidateComparer를 지정해서 CandidateProperties에 따라 다른 순서로 IInteractor의 우선 순위를 바꾸도록 할 수 있다.
+
+> 예를 들어, CandidateProperties를 ICandidatePosition으로 캐스팅할 수 있는 IInteractor의 경우 CandidatePositionComparer라는 것은 공통 위치까지의 거리로 측정된 후보 위치를 기준으로 IInteractor의 우선 순위를 지정할 수 있습니다.
+
+_이거는 직접 코드를 확인하지 않으면 무슨 소리를 하는 지 이해하기 힘들것 같습니다._
