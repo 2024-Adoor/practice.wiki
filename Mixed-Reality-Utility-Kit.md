@@ -4,6 +4,9 @@ Scene API 관련 기능을 더 편하게 쓰게 해준다는 것 같은데 아�
 
 MRUK 프리팹에 있는 Scene Loaded Event - [[Scene API]]를 사용할 때 보통 공간 정보를 불러올 때까지 기다려야 하므로 그런 경우에 이 이벤트를 구독할 수 있다. 본 키트의 다른 프리팹에서는 가끔 MRUKStart라는 컴포넌트가 달려 있는데 그것 또한 공간이 다 생길때까지 기다리기 위해 존재한다. 주의해야할 점은 만약 이러한 초기화에 순서가 중요한 것이 있다면 각 프리팹에 있어 순서를 결정할 수 없는 MRUKStart에 의존하지 말고 초기화하는 내용을 MRUK 프리팹에 있는 Scene Loaded Event로 옮기는 것이 좋다고 한다.
 
+> [!NOTE]  
+> MRUK 프리팹의 Room Prefabs에는 에셋에 이미 포함되어 있는 가상 룸을 참고하여 직접 자신만의 룸을 추가할 수 있다고 합니다. 전시 공간이 어느정도 확정되면, 룸 프리팹을 만든 뒤에 Room Index를 그걸로 설정해서 같은 환경에서 테스트해볼 수 있을 것 같습니다.
+
 # Features
 
 🔗 _이 부분은 [Features](https://developer.oculus.com/documentation/unity/unity-mr-utility-kit-overview#features)를 바탕으로 합니다._
