@@ -1,5 +1,31 @@
 
 # Example Scenes
+## SnapExample
+스냅되어 붙는 목표에 `SnapInteractable`을 쓰고, 스냅하는 오브젝트에 `SnapInteractor`를 쓴다. 뭔가 다른 인터랙션들과 관계가 반대인 것 처럼 느껴지는데... 뭐가 다른 포인트일까?
+
+### SnapInteractable 연관
+
+스냅이 작용하는 영역: SnapInteractable의 Rigidbody 프로퍼티에 할당된 오브젝트의 콜라이더가 기준이다. 이 샘플에서는 아주 넓은 콜라이더를 사용하고 있는데, 단순히 공간 안으로 들어간다고 스냅되는게 아니기 때문인 것 같다. (방향이 중요하다?) -- 참고로 SnapInteractable의 optional 란에 이 방향과 관련한 더 자세한 프로퍼티가 있는 것 같다.
+
+Rigidbody가 있는 오브젝트의 콜라이더는 당연하지만 중력이 해제되어야 한다. 특이한 점은 샘플의 리지드바디는 키네마틱이 켜져 있었는데 켜는게 어떤 의미를 하는진 모르겠다. 본 프로젝트에서 테스트할 당시에는 꺼도 일단 눈에 보이는 이상이 없었다.
+
+**`Move Towards Target Provider`** - 샘플에서는 SnapInteratable 오브젝트에 SnapInteractable 컴포넌트와 같이 붙어 있었다. 스냅이 시작될 때 얼마나 빨리 붙는지, 그런걸 정하는 것으로 보인다. 
+
+**`Interactable Color Visual`** - 아마도 다른 인터랙션과 공용일 것 같다. [Interaction SDK - Interactor Interactable Lifecycle
+](https://github.com/2024-Adoor/practice/wiki/Interaction-SDK#interactor-interactable-lifecycle)에 있는 것처럼 인터랙션이 가지는 상태를 기반으로 머티리얼의 색상을 바꾸는 용도. 샘플에서는 알파값을 사용해 투명도를 조절한다.
+
+위는 Material Property Block Editor를 필요로 한다. Material Property Block은 유니티의 기능인 것 같은데 자세히 알아보진 않았다. 
+
+### SnapInteractor 연관
+
+SnapInterator 컴포넌트 - Pointable Element 프로퍼티엔 Grabbable 프로퍼티가 필요하다. 
+
+특이사항으론 HandGrabInteractable (아마도 퀵 액션으로 생성하는) 이름 끝에 _mirror 가 붙은 오브젝트가 하나 더 있는데, 용도 불명이다. (그냥 오브젝트랑 다른 점은 위치와 Scaled Hand Grab Poses라는 프로퍼티 뿐이다)
+
+**`Interactor Debug Visual`** - 위 Interactable Color Visual의 Interactor 버전이라고 봐도 될 것 같다. 샘플에서는 비활성화된 상태로 붙어있기만 함, 또한 렌더러 프로퍼티가 비어있어서 직접 할당해 줘야 함
+
+**`Interactor Unity Event Wrapper`** - 이것도 상태 기반인거 보니 공용일 것 같다. 상태 변할 때 이벤트 호출.
+
 # Feature Scenes
 🔗 _이 부분은 [Feature Scenes](https://developer.oculus.com/documentation/unity/unity-isdk-feature-scenes/)을 바탕으로 합니다._
 >- **DebugGesture**는 앞으로 스와이프하는 제스처와 함께 사용되는 디버그 비주얼을 보여줍니다. 양손으로 제스처를 수행하면 트리의 노드가 빨간색(비활성)에서 녹색(활성)으로 변경되는 것을 관찰할 수 있습니다.
