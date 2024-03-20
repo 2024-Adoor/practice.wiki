@@ -3,6 +3,7 @@
 - [[Passthrough API]]
 - [[Depth API]]
 - [[Interaction SDK]]
+   - [[포즈 인식]]
 
 
 ### [[샘플 프로젝트 분석]]
