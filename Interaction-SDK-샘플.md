@@ -1,4 +1,3 @@
-
 # Example Scenes
 ## SnapExample
 스냅되어 붙는 목표에 `SnapInteractable`을 쓰고, 스냅하는 오브젝트에 `SnapInteractor`를 쓴다. 뭔가 다른 인터랙션들과 관계가 반대인 것 처럼 느껴지는데... 뭐가 다른 포인트일까?
@@ -25,6 +24,18 @@ SnapInterator 컴포넌트 - Pointable Element 프로퍼티엔 Grabbable 프로�
 **`Interactor Debug Visual`** - 위 Interactable Color Visual의 Interactor 버전이라고 봐도 될 것 같다. 샘플에서는 비활성화된 상태로 붙어있기만 함, 또한 렌더러 프로퍼티가 비어있어서 직접 할당해 줘야 함
 
 **`Interactor Unity Event Wrapper`** - 이것도 상태 기반인거 보니 공용일 것 같다. 상태 변할 때 이벤트 호출.
+
+## TransformerExamples
+> **TransformerExamples** 장면은 [Grabbables](https://developer.oculus.com/documentation/unity/unity-isdk-grabbable/)를 통해 오브젝트에 물리, 트랜스포머, 제약을 추가한 **GrabInteractor** 및 **HandGrabInteractable**(각각 컨트롤러용 및 손용)을 보여줍니다.
+> - 지도는 평면 제약이 적용된 이동 전용 grabbable 오브젝트를 보여줍니다.
+> - 돌 보석은 두 손으로 집어 들고, 던지고, 변형하고, 크기를 조정할 수 있는 물리적 오브젝트를 보여줍니다.
+> - 상자는 한 손으로 회전하는 변환 제약을 보여줍니다.
+> - 인형은 손을 잡을 때 숨기는 기능을 보여줍니다.
+>
+> 참고 자료:
+> - [Hand Grab Interaction](https://developer.oculus.com/documentation/unity/unity-isdk-hand-grab-interaction)
+> - [Grab Interaction](https://developer.oculus.com/documentation/unity/unity-isdk-grab-interaction)
+> - [Grabbable](https://developer.oculus.com/documentation/unity/unity-isdk-grabbable)
 
 # Feature Scenes
 🔗 _이 부분은 [Feature Scenes](https://developer.oculus.com/documentation/unity/unity-isdk-feature-scenes/)을 바탕으로 합니다._
