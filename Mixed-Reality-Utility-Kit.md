@@ -31,11 +31,6 @@ MR 유틸리티 키트는 공간 인식 앱을 구축할 때 필요한 일반적
 - 디버거를 사용하면 앵커를 시각적으로 검사하여 위치, 방향, 레이블 등을 얻을 수 있습니다.
 - 애플리케이션이 다양한 환경에서 작동하는지 확인할 수 있도록 하는 30개의 테스트용 방 프리팹 선택지.
 
-
-
-
-
-
 # Features
 
 🔗 _이 부분은 [Features](https://developer.oculus.com/documentation/unity/unity-mr-utility-kit-overview#features)를 바탕으로 합니다._
@@ -44,7 +39,7 @@ MR 유틸리티 키트를 사용하는 방법에는 두 가지가 있습니다: 
 
 ## 코드
 
-> 엔지니어링할 때 주로 `MRUK`, `MRUKRoom`, `MRUKAnchor` 클래스를 다루게 될 것입니다. `MRUK`는 싱글톤 클래스이므로 장면에 `MRUK` 인스턴스는 하나만 있어야 합니다. 방 당 하나의 `MRUKRoom` 인스턴스가 있으며 모든 이 인스턴스들의 자식에는 `MRUKAnchor` 컴포넌트가 있습니다. 이 구조는 [OVRSceneManager](https://developer.oculus.com/documentation/unity/unity-scene-use-scene-anchors/)를 사용할 때의 `OVRSceneRoom` 및 `OVRSceneAnchor`와 유사합니다.
+엔지니어링할 때 주로 `MRUK`, `MRUKRoom`, `MRUKAnchor` 클래스를 다루게 될 것입니다. `MRUK`는 싱글톤 클래스이므로 장면에 `MRUK` 인스턴스는 하나만 있어야 합니다. 방 당 하나의 `MRUKRoom` 인스턴스가 있으며 모든 이 인스턴스들의 자식에는 `MRUKAnchor` 컴포넌트가 있습니다. 이 구조는 [OVRSceneManager](https://developer.oculus.com/documentation/unity/unity-scene-use-scene-anchors/)를 사용할 때의 `OVRSceneRoom` 및 `OVRSceneAnchor`와 유사합니다.
 
 <sub>_아래는 공식 문서에 있는 명세 번역입니다._</sub>
 
@@ -94,5 +89,51 @@ MR 유틸리티 키트를 사용하는 방법에는 두 가지가 있습니다: 
 - `HasLabel(string label)` -> `bool`: 앵커에 특정 시맨틱 레이블이 있는지 확인합니다.
 - `GetLabelsAsEnum()` -> `SceneLabels`: 이 오브젝트의 모든 시맨틱 라벨을 가져옵니다.
 
-패키지에서 직접 스크립트를 확인해 보면 공식 문서에 없는 함수도 보이니 실제로 사용할 때는 확인을 한 번 더 하기
+_패키지에서 직접 스크립트를 확인해 보면 공식 문서에 없는 함수도 보이니 실제로 사용할 때는 확인을 한 번 더 하기_
 
+### World locking
+
+월드 잠금은 개발자가 가상 ​​세계를 현실 세계와 더 쉽게 동기화할 수 있게 해주는 새로운 기능입니다. 가상 콘텐츠는 앵커에 명시적으로 연결할 필요 없이 장면에 임의로 배치할 수 있으며, MRUK는 후드 아래의 장면 앵커를 사용하여 카메라를 실제 세계와 동기화되도록 관리합니다. 이는 카메라 장비의 추적 공간 변환을 눈에 띄지 않게 약간 조정하여 근처 장면 앵커가 올바른 위치에 나타나도록 최적화함으로써 달성됩니다.
+
+이전에는 현실 세계와 가상 세계의 동기화를 유지하기 위해 권장되는 방법은 모든 가상 콘텐츠 조각이 앵커에 연결되도록 하는 것이었습니다. 이는 어떤 것도 정적인 것으로 간주될 수 없으며 매 프레임마다 조금씩 움직이는 것에 대처해야 함을 의미합니다. 이로 인해 네트워킹, 물리, 렌더링 등과 관련된 여러 가지 문제가 발생할 수 있습니다. 월드 잠금이 활성화되면 가상 콘텐츠가 정적으로 유지될 수 있습니다. 플레이어에 가까운 공간은 동기화된 상태로 유지되지만 더 멀리 있는 공간은 실제 세계와 약간 다를 수 있다는 단점이 있습니다.
+
+월드 잠금은 기본적으로 활성화되어 있지만 **MRUK** 인스턴스에서 **EnableWorldLock**을 false로 설정하여 비활성화할 수 있습니다.
+
+### 도구
+Core/Tools 폴더에 있는 이러한 프리팹은 장면에 드롭되고 Inspector 인터페이스에서 선택적으로 수정되도록 설계되었습니다. 이러한 프리팹 중 일부는 MRUKStart 컴포넌트를 가지고 있다는 것을 참고하세요. 이는 끌어서 놓기 방식으로 사용하기 쉽도록 하기 위한 것입니다. 그러나 코드에 초기화 종속성이 있는 경우 초기화 함수를 하나의 정렬된 목록(가급적 MRUK 프리팹에서)으로 수동으로 구성해야 합니다. 이에 대한 예는 자신의 게임 코드에서 EffectMesh의 메시에 액세스하려는 경우, `EffectMesh.CreateMesh()` 함수를 단일 Scene Loaded Event 리스트에서 자신의 코드 함수 위에 있게 하여 먼저 실행되도록 보장해야 합니다. 단계적으로 이는 다음과 같습니다:
+
+1. MRUK 및 EffectMesh 프리팹을 장면으로 드래그합니다. EffectMesh 프리팹에서 MRUKStart 컴포넌트를 제거합니다.
+2. MRUK 프리팹에서 Scene Loaded Event 목록에 `EffectMesh.CreateMesh()` 함수를 추가합니다.
+3. 그 밑 리스트에 자신만의 초기화 코드를 추가하세요.
+
+### MRUK
+MR 유틸리티 키트를 사용하려면 필요합니다.
+
+- **Scene Loaded Event**: 이 이벤트에 구독해서 자신의 게임 코드를 초기화하세요 (“Creating a New Scene”을 참고하세요).
+- **Scene Settings**
+   - **Data Source**: Scene Anchor를 생성하는 데 사용되는 트랜스폼:
+      - **Device**: Space Setup을 통해 Quest 장치에서 생성된 데이터를 사용합니다(Link에도 사용).
+      - **Prefab**: `Room Index`와 `Room Prefabs` 중 하나에 의해 지정된 인공 방을 사용합니다.
+      - **DeviceWithPrefabFallback**: 기기 데이터가 존재하지 않는 경우 프리팹 룸을 사용합니다.
+   - **Room Index**: Room Prefabs 배열에 대한 인덱스(0 시작)입니다. -1은 랜덤을 의미합니다.
+   - **Room Prefabs**: Scene 데이터를 시뮬레이션하기 위한 인공 방입니다. 기존 방 프리팹의 구조와 게임 오브젝트 이름을 참조하여 자신만의 시뮬레이션된 방을 만들 수 있습니다.
+   - **Load Scene on Startup**: 활성화되면 Scene이 존재하는 경우 자동으로 로드되고 SceneLoadedEvent는 다른 작업 없이 실행됩니다. false인 경우 장치가 없는 회의실(예: 네트워크 연결)에서 MRUK를 사용하는 등 Scene 초기화 동작을 수동으로 제어할 수 있습니다.
+   - **Seat Width**: COUCH 라벨이 있는 Scene 오브젝트의 좌석 포즈를 계산할 때 사람 좌석 크기의 너비/깊이입니다.
+
+### EffectMesh
+
+이것은 지정한 Scene 오브젝트에서 특수 효과를 생성합니다.  각 엣지에는 선택적 셰이더 사용을 위해 버텍스 컬러가 적용되어 있습니다. 메쉬를 만들 때 다양한 매핑 옵션을 사용할 수 있습니다.
+
+- **Mesh Material**: 건축된 메시에 적용할 재질입니다. 다중 머리티얼 룸을 원하는 경우 다른 메시 머티리얼와 함께 또다른 EffectMesh 오브젝트를 사용할 수 있습니다.
+- **Border Size**: 엣지 바운드에 대한 정점을 만들 때, 이는 각 엣지의 "두께"입니다. 엣지 버텍스는 검은색으로 표시되고 `BorderSize` 거리에 따라 흰색으로 희미해집니다. RoomBoxEffects.mat에 사용된 SceneMeshOutline.shader를 조사하면 셰이더에서 이것이 어떻게 활용되는지 확인할 수 있습니다.
+- **Frames Offset**: 벽에 있는 쿼드(예: 문, 창문, 액자)의 경우 동일한 측면 평면에 존재하기 때문에 Z-flickering이 발생할 수 있습니다. `FramesOffset`은 벽에서 그것들을 이 ​​미터 값만큼 연장합니다.
+- **Add Colliders**: true인 경우 EffectMesh 프리미티브에 대해 충돌이 발생합니다.
+- **Cast Shadows**: effect mesh 오브젝트가 그림자를 투사할지 여부입니다.
+- **Hide Mesh**: effect mesh를 숨깁니다.
+- **Texture Coordinate Modes**: 생성된 메시 UV에 텍스처 좌표가 적용되는 방식, 일반적으로 인접한 WALL_FACE 객체에만 사용됩니다. U는 방 경계의 수평 치수를 나타내고 V는 수직 치수를 나타냅니다.
+   - **METRIC**: 좌표는 0에서 시작하여 미터당 1단위씩 증가합니다.
+   - **METRIC_SEAMLESS**: 좌표는 0에서 시작하여 미터당 1단위씩 증가하지만 이음새를 방지하기 위해 정수로 끝나도록 조정됩니다.
+   - **MAINTAIN_ASPECT_RATIO**: 종횡비가 유지되도록 좌표가 다른 치수에 맞게 조정됩니다.
+   - **MAINTAIN_ASPECT_RATIO_SEAMLESS**: 좌표는 종횡비가 유지되도록 다른 치수에 맞게 조정되지만 이음새를 피하기 위해 정수로 끝나도록 조정됩니다.
+   - **STRETCH**: Coordinates range from 0 to 1.
+- **Labels**: EffectMesh에 포함될 [의미 체계 객체](https://developer.oculus.com/documentation/unity/unity-scene-supported-semantic-labels/).
